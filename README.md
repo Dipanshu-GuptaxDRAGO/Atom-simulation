@@ -35,7 +35,7 @@ The project currently provides a 2D representation of an atom with configurable 
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/your-username/atom-simulation.git
+   git clone https://github.com/Dipanshu-GuptaxDRAGO/Atom-simulation.git
    ```
 
 2. Navigate to the project directory:
