@@ -8,11 +8,27 @@ screen= pygame.display.set_mode((1200,600))
 
 fon= pygame.font.SysFont('Arial',60)
 fon.set_underline(True)
+fo= pygame.font.SysFont('Arial',20)
+fo.set_italic(True)
 Tit= fon.render('Atom Simulation!',True,(31, 81, 255))
 Titr= Tit.get_rect()
 Titr.center= ((200,25))
+ant=fo.render('Antomic Number:',True,(50,205,50))
+antr=ant.get_rect()
+antr.center=((983,38))
+cnt=fo.render('Charge:',True,(50,205,50))
+cntr=cnt.get_rect()
+cntr.center=((1018,78))
+fpt=fo.render('Tick:',True,(50,205,50))
+fptr=fpt.get_rect()
+fptr.center=((1028,118))
+sct=fo.render('Scale(10^):',True,(50,205,50))
+sctr=sct.get_rect()
+sctr.center=((1013,158))
+
 scale = 10**(13)
 rm=0.529*(10**(-10))
+
 def csh(n,m=0):
     while n>0:
         x=2*((m+1)**2)
@@ -41,7 +57,7 @@ def pc(m,an):
             l.append(j*o)
     return l
 
-def main():
+def main(scale):
     an=36
     m=csh(an)
     charge=0
@@ -50,7 +66,15 @@ def main():
     l=pc(m,an)
     loop=True
     fps=10
-    chn=0
+    anr=pygame.Rect(1050,30,75,20)
+    cnr=pygame.Rect(1050,70,75,20)
+    fpr=pygame.Rect(1050,110,75,20)
+    scr=pygame.Rect(1050,150,75,20)
+    ani=False
+    cni=False
+    fpi=False
+    sci=False
+    txt=""
     while loop:
         n=0
         screen.fill((0,0,0))
@@ -63,7 +87,7 @@ def main():
             w=15.91*(an/r**3)**(1/2)
             oi=w/fps
             for j in range(2*(i+1)**2):
-                if n<an:
+                if n<an-charge:
                     l[n]+=oi
                     pygame.draw.circle(screen,(255,150,150),(600+r*math.cos(l[n]),325+r*math.sin(l[n])),3)
                     n+=1
@@ -73,7 +97,117 @@ def main():
             if event.type== QUIT:
                 pygame.quit()
                 exit()
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                if anr.collidepoint(event.pos):
+                    ani =True
+                    cni=False
+                    fpi=False
+                    sci=False
+                elif cnr.collidepoint(event.pos):
+                    cni =True
+                    ani=False
+                    fpi=False
+                    sci=False
+                elif fpr.collidepoint(event.pos):
+                    fpi=True
+                    ani=False
+                    cni=False
+                    sci=False
+                elif scr.collidepoint(event.pos):
+                    sci=True
+                    ani=False
+                    cni=False
+                    fpi=False
+                else:
+                    ani=False
+                    cni=False
+                    fpi=False
+                    sci=False
+
+            if event.type == pygame.KEYDOWN and ani:
+                if event.key == pygame.K_RETURN:
+                    try:
+                        an=int(txt)
+                        if an>108 or an<0:
+                            an=1
+                        m=csh(an)
+                        l=pc(m,an)
+                    except:
+                        pass
+                    txt = ""
+                    ani=False
+                elif event.key == pygame.K_BACKSPACE:
+                    txt = txt[:-1]
+                else:
+                    txt += event.unicode
+                screen.blit(fo.render(txt,True,(255,255,255)),anr)
+            elif event.type == pygame.KEYDOWN and cni:
+                if event.key == pygame.K_RETURN:
+                    try:
+                        charge=int(txt)
+                        if abs(charge)>3:
+                            charge=3
+                        if an-charge<0:
+                            charge=0
+                        m=csh(an-charge)
+                        l=pc(m,an-charge)
+                    except:
+                        pass
+                    txt = ""
+                    cni=False
+                elif event.key == pygame.K_BACKSPACE:
+                    txt = txt[:-1]
+                else:
+                    txt += event.unicode
+                screen.blit(fo.render(txt,True,(255,255,255)),cnr)
+            elif event.type == pygame.KEYDOWN and fpi:
+                if event.key == pygame.K_RETURN:
+                    try:
+                        fps=int(txt)
+                        if fps<=0:
+                            fps=1
+                    except:
+                        pass
+                    txt = ""
+                    fpi=False
+                elif event.key == pygame.K_BACKSPACE:
+                    txt = txt[:-1]
+                else:
+                    txt += event.unicode
+                screen.blit(fo.render(txt,True,(255,255,255)),fpr)
+            elif event.type == pygame.KEYDOWN and sci:
+                if event.key == pygame.K_RETURN:
+                    try:
+                        if float(txt)<=0:
+                            txt=12
+                        scale=10**float(txt)
+                    except:
+                        pass
+                    txt = ""
+                    sci=False
+                elif event.key == pygame.K_BACKSPACE:
+                    txt = txt[:-1]
+                else:
+                    txt += event.unicode
+                screen.blit(fo.render(txt,True,(255,255,255)),scr)
+
+        pygame.draw.rect(screen,(135,206,235),anr,2)
+        pygame.draw.rect(screen,(135,206,235),cnr,2)
+        pygame.draw.rect(screen,(135,206,235),fpr,2)
+        pygame.draw.rect(screen,(135,206,235),scr,2)
+        screen.blit(ant,antr)
+        screen.blit(cnt,cntr)
+        screen.blit(fpt,fptr)
+        screen.blit(sct,sctr)
+        if not ani:
+            screen.blit(fo.render(str(an),True,(255,255,255)),anr)
+        if not cni:
+            screen.blit(fo.render(str(charge),True,(255,255,255)),cnr)
+        if not fpi:
+            screen.blit(fo.render(str(fps),True,(255,255,255)),fpr)
+        if not sci:
+            screen.blit(fo.render(str(math.log10(scale)),True,(255,255,255)),scr)
         pygame.display.update()
         pygame.time.Clock().tick(60)
 
-main()
+main(scale)
