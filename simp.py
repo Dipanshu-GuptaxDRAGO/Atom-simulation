@@ -25,8 +25,12 @@ fptr.center=((1028,118))
 sct=fo.render('Scale(10^):',True,(50,205,50))
 sctr=sct.get_rect()
 sctr.center=((1013,158))
-
-scale = 10**(13)
+ort=fo.render('SandBox>',True,(255,255,255))
+ortr=ort.get_rect()
+ortr.center=((1100,550))
+cle=fo.render('Clear',True,(255,255,255))
+cler=cle.get_rect()
+cler.center=((1050,25))
 rm=0.529*(10**(-10))
 
 def csh(n,m=0):
@@ -57,7 +61,7 @@ def pc(m,an):
             l.append(j*o)
     return l
 
-def main(scale):
+def main():
     an=36
     m=csh(an)
     charge=0
@@ -66,10 +70,12 @@ def main(scale):
     l=pc(m,an)
     loop=True
     fps=10
+    scale = 10**(13)
     anr=pygame.Rect(1050,30,75,20)
     cnr=pygame.Rect(1050,70,75,20)
     fpr=pygame.Rect(1050,110,75,20)
     scr=pygame.Rect(1050,150,75,20)
+    orr=pygame.Rect(1025,542,145,20)
     ani=False
     cni=False
     fpi=False
@@ -118,6 +124,8 @@ def main(scale):
                     ani=False
                     cni=False
                     fpi=False
+                elif orr.collidepoint(event.pos):
+                    orp()
                 else:
                     ani=False
                     cni=False
@@ -145,9 +153,7 @@ def main(scale):
                 if event.key == pygame.K_RETURN:
                     try:
                         charge=int(txt)
-                        if abs(charge)>3:
-                            charge=3
-                        if an-charge<0:
+                        if abs(charge)>3 or an-charge<0 or an==0:
                             charge=0
                         m=csh(an-charge)
                         l=pc(m,an-charge)
@@ -195,10 +201,12 @@ def main(scale):
         pygame.draw.rect(screen,(135,206,235),cnr,2)
         pygame.draw.rect(screen,(135,206,235),fpr,2)
         pygame.draw.rect(screen,(135,206,235),scr,2)
+        pygame.draw.rect(screen,(150,100,150),orr)
         screen.blit(ant,antr)
         screen.blit(cnt,cntr)
         screen.blit(fpt,fptr)
         screen.blit(sct,sctr)
+        screen.blit(ort,ortr)
         if not ani:
             screen.blit(fo.render(str(an),True,(255,255,255)),anr)
         if not cni:
@@ -210,4 +218,103 @@ def main(scale):
         pygame.display.update()
         pygame.time.Clock().tick(60)
 
-main(scale)
+def orp():
+    pannel=pygame.Rect(0,0,1200,50)
+    apr=pygame.Rect(375,15,20,20)
+    aer=pygame.Rect(775,15,20,20)
+    simr=pygame.Rect(585,10,30,30)
+    clr=pygame.Rect(1000,15,100,20)
+    scale=10**(-10)
+    scf=10**(-12)
+    mp=1.673*(10**(-27))
+    me=mp
+    pl=[]
+    el=[]
+    pv=[]
+    ev=[]
+    ap=False
+    ae=False
+    sim=False
+    fps=60
+    while True:
+        screen.fill((0,0,0))
+        for event in pygame.event.get():
+            if event.type== QUIT:
+                pygame.quit()
+                exit()
+            if event.type==MOUSEBUTTONDOWN:
+                if event.pos[1]<50:
+                    if apr.collidepoint(event.pos):
+                        ap=True
+                        ae=False
+                    elif aer.collidepoint(event.pos):
+                        ae=True
+                        ap=False
+                    elif simr.collidepoint(event.pos):
+                        sim=not sim
+                    elif clr.collidepoint(event.pos):
+                        pl=[]
+                        el=[]
+                        pv=[]
+                        ev=[]
+                        ap=False
+                        ae=False
+                    else:
+                        ap=False
+                        ae=False
+                else: 
+                    if ap==True:
+                        pl.append([event.pos[0],event.pos[1]])
+                        pv.append([0,0])
+                    elif ae==True:
+                        el.append([event.pos[0],event.pos[1]])
+                        ev.append([0,0])
+        pygame.draw.rect(screen,(128,128,128),pannel)
+        pygame.draw.rect(screen,(255,255,255),clr)
+        pygame.draw.circle(screen,(255,0,0),(385,25),10)
+        pygame.draw.circle(screen,(0,0,255),(785,25),10)
+        pygame.draw.polygon(screen,(0,255,255),[(590,15),(610,25),(590,35)])
+        screen.blit(cle,cler)
+        if sim==True:
+            for i in range(len(pl)):
+                for j in range(len(el)):
+                    r=((pl[i][0]-el[j][0])**2+(pl[i][1]-el[j][1])**2)**(1/2)
+                    f=9*(10**9)*((1.6*(10**(-19)))/(r*scale))**2
+                    pv[i][0]+=f/mp*(el[j][0]-pl[i][0])*scf/fps/r
+                    pv[i][1]+=f/mp*(el[j][1]-pl[i][1])*scf/fps/r
+                    ev[j][0]+=f/me*(pl[i][0]-el[j][0])*scf/fps/r
+                    ev[j][1]+=f/me*(pl[i][1]-el[j][1])*scf/fps/r
+            for i in range(len(pl)-1):
+                for j in range(i+1,len(pl)):
+                    r2=((pl[i][0]-pl[j][0])**2+(pl[i][1]-pl[j][1])**2)**(1/2)
+                    f=9*(10**9)*((1.6*(10**(-19)))/(r2*scale))**2
+                    pv[i][0]-=f/mp*(pl[j][0]-pl[i][0])*scf/fps/r2
+                    pv[i][1]-=f/mp*(pl[j][0]-pl[i][1])*scf/fps/r2
+                    pv[j][0]-=f/mp*(pl[i][0]-pl[j][0])*scf/fps/r2
+                    pv[j][1]-=f/mp*(pl[i][1]-pl[j][1])*scf/fps/r2
+            for i in range(len(el)-1):
+                for j in range(i+1,len(el)):
+                    r2=((el[i][0]-el[j][0])**2+(el[i][1]-el[j][1])**2)**(1/2)
+                    f=9*(10**9)*((1.6*(10**(-19)))/(r2*scale))**2
+                    ev[i][0]-=f/me*(el[j][0]-el[i][0])*scf/fps/r2
+                    ev[i][1]-=f/me*(el[j][1]-el[i][1])*scf/fps/r2
+                    ev[j][0]-=f/me*(el[i][0]-el[j][0])*scf/fps/r2
+                    ev[j][1]-=f/me*(el[i][1]-el[j][1])*scf/fps/r2
+            for i in range(len(pl)):
+                if pl[i][0]+pv[i][0]/fps<1200 and pl[i][0]+pv[i][0]/fps>0:
+                    pl[i][0]+=pv[i][0]/fps
+                if pl[i][1]+pv[i][1]/fps<600 and pl[i][1]+pv[i][1]/fps>50:
+                    pl[i][1]+=pv[i][1]/fps
+            for i in range(len(el)):
+                if el[i][0]+ev[i][0]/fps<1200 and el[i][0]+ev[i][0]/fps>0:
+                    el[i][0]+=ev[i][0]/fps
+                if el[i][1]+ev[i][1]/fps<600 and el[i][1]+ev[i][1]/fps>50:
+                    el[i][1]+=ev[i][1]/fps
+        for i in pl:
+            pygame.draw.circle(screen,(255,0,0),i,8)
+        for i in el:
+            pygame.draw.circle(screen,(0,0,255),i,5)
+        pygame.display.update()
+        pygame.time.Clock().tick(fps)
+        
+main()
