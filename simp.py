@@ -4,7 +4,7 @@ from pygame import mixer
 mixer.init()
 pygame.init()
 
-screen= pygame.display.set_mode((1200,600))
+screen= pygame.display.set_mode((1200,600),pygame.RESIZABLE)
 
 fon= pygame.font.SysFont('Arial',60)
 fon.set_underline(True)
@@ -28,9 +28,27 @@ sctr.center=((1013,158))
 ort=fo.render('SandBox>',True,(255,255,255))
 ortr=ort.get_rect()
 ortr.center=((1100,550))
-cle=fo.render('Clear',True,(255,255,255))
+cle=fo.render('Clear',True,(1,50,32))
 cler=cle.get_rect()
 cler.center=((1050,25))
+bck=fo.render('<Back',True,(1,50,32))
+bckr=bck.get_rect()
+bckr.center=((150,25))
+xl=fo.render('X:',True,(50,205,50))
+xlr=xl.get_rect()
+xlr.center=((1028,38))
+yl=fo.render('Y:',True,(50,205,50))
+ylr=yl.get_rect()
+ylr.center=((1028,78))
+vx=fo.render('Vx:',True,(50,205,50))
+vxr=vx.get_rect()
+vxr.center=((1028,118))
+vy=fo.render('Vy:',True,(50,205,50))
+vyr=vy.get_rect()
+vyr.center=((1028,158))
+sub=fo.render('Submit:',True,(50,205,50))
+subr=sub.get_rect()
+subr.center=((1080,198))
 rm=0.529*(10**(-10))
 
 def csh(n,m=0):
@@ -132,69 +150,73 @@ def main():
                     fpi=False
                     sci=False
 
-            if event.type == pygame.KEYDOWN and ani:
-                if event.key == pygame.K_RETURN:
-                    try:
-                        an=int(txt)
-                        if an>108 or an<0:
-                            an=1
-                        m=csh(an)
-                        l=pc(m,an)
-                    except:
-                        pass
-                    txt = ""
-                    ani=False
-                elif event.key == pygame.K_BACKSPACE:
-                    txt = txt[:-1]
-                else:
-                    txt += event.unicode
+            if ani:
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_RETURN:
+                        try:
+                            an=int(txt)
+                            if an>108 or an<0:
+                                an=1
+                            m=csh(an)
+                            l=pc(m,an)
+                        except:
+                            pass
+                        txt = ""
+                        ani=False
+                    elif event.key == pygame.K_BACKSPACE:
+                        txt = txt[:-1]
+                    else:
+                        txt += event.unicode
                 screen.blit(fo.render(txt,True,(255,255,255)),anr)
-            elif event.type == pygame.KEYDOWN and cni:
-                if event.key == pygame.K_RETURN:
-                    try:
-                        charge=int(txt)
-                        if abs(charge)>3 or an-charge<0 or an==0:
-                            charge=0
-                        m=csh(an-charge)
-                        l=pc(m,an-charge)
-                    except:
-                        pass
-                    txt = ""
-                    cni=False
-                elif event.key == pygame.K_BACKSPACE:
-                    txt = txt[:-1]
-                else:
-                    txt += event.unicode
+            elif cni:
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_RETURN:
+                        try:
+                            charge=int(txt)
+                            if abs(charge)>3 or an-charge<0 or an==0:
+                                charge=0
+                            m=csh(an-charge)
+                            l=pc(m,an-charge)
+                        except:
+                            pass
+                        txt = ""
+                        cni=False
+                    elif event.key == pygame.K_BACKSPACE:
+                        txt = txt[:-1]
+                    else:
+                        txt += event.unicode
                 screen.blit(fo.render(txt,True,(255,255,255)),cnr)
-            elif event.type == pygame.KEYDOWN and fpi:
-                if event.key == pygame.K_RETURN:
-                    try:
-                        fps=int(txt)
-                        if fps<=0:
-                            fps=1
-                    except:
-                        pass
-                    txt = ""
-                    fpi=False
-                elif event.key == pygame.K_BACKSPACE:
-                    txt = txt[:-1]
-                else:
-                    txt += event.unicode
+            elif fpi:
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_RETURN:
+                        try:
+                            fps=int(txt)
+                            if fps<=0:
+                                fps=1
+                        except:
+                            pass
+                        txt = ""
+                        fpi=False
+                    elif event.key == pygame.K_BACKSPACE:
+                        txt = txt[:-1]
+                    else:
+                        txt += event.unicode
                 screen.blit(fo.render(txt,True,(255,255,255)),fpr)
-            elif event.type == pygame.KEYDOWN and sci:
-                if event.key == pygame.K_RETURN:
-                    try:
-                        if float(txt)<=0:
-                            txt=12
-                        scale=10**float(txt)
-                    except:
-                        pass
-                    txt = ""
-                    sci=False
-                elif event.key == pygame.K_BACKSPACE:
-                    txt = txt[:-1]
-                else:
-                    txt += event.unicode
+            elif sci:
+                if event.type == pygame.KEYDOWN:
+                    if event.key == pygame.K_RETURN:
+                        try:
+                            if float(txt)<=0:
+                                txt=12
+                            scale=10**float(txt)
+                        except:
+                            pass
+                        txt = ""
+                        sci=False
+                    elif event.key == pygame.K_BACKSPACE:
+                        txt = txt[:-1]
+                    else:
+                        txt += event.unicode
                 screen.blit(fo.render(txt,True,(255,255,255)),scr)
 
         pygame.draw.rect(screen,(135,206,235),anr,2)
@@ -224,6 +246,14 @@ def orp():
     aer=pygame.Rect(775,15,20,20)
     simr=pygame.Rect(585,10,30,30)
     clr=pygame.Rect(1000,15,100,20)
+    bkr=pygame.Rect(100,15,100,20)
+    depr=pygame.Rect(900,15,20,20)
+    xlrr=pygame.Rect(1050,30,75,20)
+    ylrr=pygame.Rect(1050,70,75,20)
+    vxrr=pygame.Rect(1050,110,75,20)
+    vyrr=pygame.Rect(1050,150,75,20)
+    subrr=pygame.Rect(1050,190,75,20)
+    swrr=pygame.Rect(1025,190,20,20)
     scale=10**(-10)
     scf=10**(-12)
     mp=1.673*(10**(-27))
@@ -235,7 +265,18 @@ def orp():
     ap=False
     ae=False
     sim=False
+    dep=False
+    xla=False
+    yla=False
+    vxa=False
+    vya=False
+    ta=True
+    x=600
+    y=325
+    Vx=0
+    Vy=0
     fps=60
+    txt=""
     while True:
         screen.fill((0,0,0))
         for event in pygame.event.get():
@@ -252,30 +293,176 @@ def orp():
                         ap=False
                     elif simr.collidepoint(event.pos):
                         sim=not sim
-                    elif clr.collidepoint(event.pos):
+                    elif clr.collidepoint(event.pos) and dep==False:
                         pl=[]
                         el=[]
                         pv=[]
                         ev=[]
                         ap=False
                         ae=False
+                    elif bkr.collidepoint(event.pos):
+                        main()
+                    elif depr.collidepoint(event.pos):
+                        dep=not dep
                     else:
                         ap=False
                         ae=False
                 else: 
-                    if ap==True:
+                    if ap==True and [event.pos[0],event.pos[1]] not in pl and [event.pos[0],event.pos[1]] not in el:
                         pl.append([event.pos[0],event.pos[1]])
                         pv.append([0,0])
-                    elif ae==True:
+                    elif ae==True and [event.pos[0],event.pos[1]] not in el and [event.pos[0],event.pos[1]] not in pl:
                         el.append([event.pos[0],event.pos[1]])
                         ev.append([0,0])
+                if dep==True:
+                    if xlrr.collidepoint(event.pos):
+                        xla=True
+                        print("xla")
+                        yla=False
+                        vxa=False
+                        vya=False
+                    elif ylrr.collidepoint(event.pos):
+                        print("yla")
+                        yla=True
+                        xla=False
+                        vxa=False
+                        vya=False
+                    elif vxrr.collidepoint(event.pos):
+                        print("vx")
+                        vxa=True
+                        xla=False
+                        yla=False
+                        vya=False
+                    elif vyrr.collidepoint(event.pos):
+                        print("vy")
+                        vya=True
+                        xla=False
+                        yla=False
+                        vxa=False
+                    elif swrr.collidepoint(event.pos):
+                        ta=not ta
+                    elif subrr.collidepoint(event.pos):
+                        print("sub")
+                        if ta:
+                            if [x,y] not in pl and [x,y] not in el:
+                                pl.append([x,y])
+                                pv.append([Vx,Vy])
+                        else:
+                            if [x,y] not in pl and [x,y] not in el:
+                                el.append([x,y])
+                                ev.append([Vx,Vy])
+                        dep=False
+                    else:
+                        xla=False
+                        yla=False
+                        vxa=False
+                        vya=False
+            if dep==True:
+                if xla:
+                    print("x1")
+                    if event.type == pygame.KEYDOWN:
+                        print("xi")
+                        if event.key == pygame.K_RETURN:
+                            print("x:"+txt)
+                            try:
+                                if x>=0 or x<=1200:
+                                    x=int(txt)
+                            except:
+                                pass
+                            txt = ""
+                            xla=False
+                        elif event.key == pygame.K_BACKSPACE:
+                            txt = txt[:-1]
+                        else:
+                            txt += event.unicode
+                    screen.blit(fo.render(txt,True,(255,255,255)),xlrr)
+                elif yla:
+                    if event.type == pygame.KEYDOWN:
+                        if event.key == pygame.K_RETURN:
+                            print("y"+txt)
+                            try:
+                                if y>=50 or y<=600:
+                                    y=int(txt)
+                            except:
+                                pass
+                            txt = ""
+                            yla=False
+                        elif event.key == pygame.K_BACKSPACE:
+                            txt = txt[:-1]
+                        else:
+                            txt += event.unicode
+                    screen.blit(fo.render(txt,True,(255,255,255)),ylrr)
+                elif vxa:
+                    if event.type == pygame.KEYDOWN:
+                        if event.key == pygame.K_RETURN:
+                            print("vx"+txt)
+                            try:
+                                Vx=int(txt)
+                            except:
+                                pass
+                            txt = ""
+                            vxa=False
+                        elif event.key == pygame.K_BACKSPACE:
+                            txt = txt[:-1]
+                        else:
+                            txt += event.unicode
+                    screen.blit(fo.render(txt,True,(255,255,255)),vxrr)
+                elif vya:
+                    if event.type == pygame.KEYDOWN:
+                        if event.key == pygame.K_RETURN:
+                            print("vy"+txt)
+                            try:
+                                Vy=int(txt)
+                            except:
+                                pass
+                            txt = ""
+                            vya=False
+                        elif event.key == pygame.K_BACKSPACE:
+                            txt = txt[:-1]
+                        else:
+                            txt += event.unicode
+                    screen.blit(fo.render(txt,True,(255,255,255)),vyrr)
         pygame.draw.rect(screen,(128,128,128),pannel)
+        if ap==True:
+            pygame.draw.circle(screen,(100,100,100),(385,25),12)
+        if ae==True:
+            pygame.draw.circle(screen,(100,100,100),(785,25),12)
         pygame.draw.rect(screen,(255,255,255),clr)
+        pygame.draw.rect(screen,(150,100,150),bkr)
         pygame.draw.circle(screen,(255,0,0),(385,25),10)
         pygame.draw.circle(screen,(0,0,255),(785,25),10)
-        pygame.draw.polygon(screen,(0,255,255),[(590,15),(610,25),(590,35)])
+        pygame.draw.circle(screen,(0,0,0),(910,25),10)
+        pygame.draw.line(screen,(100,200,25),(910,15),(910,35),3)
+        pygame.draw.line(screen,(100,200,25),(900,25),(920,25),3)
         screen.blit(cle,cler)
+        screen.blit(bck,bckr)
+        if dep==True:
+            pygame.draw.rect(screen,(0,0,0),[990,28,200,200])
+            pygame.draw.rect(screen,(255,255,255),[990,28,200,200],2)
+            pygame.draw.rect(screen,(135,206,235),xlrr,2)
+            pygame.draw.rect(screen,(135,206,235),ylrr,2)
+            pygame.draw.rect(screen,(135,206,235),vxrr,2)
+            pygame.draw.rect(screen,(135,206,235),vyrr,2)
+            pygame.draw.rect(screen,(150,100,150),subrr)
+            if ta==False:
+                pygame.draw.rect(screen,(255,0,0),swrr)
+            if ta ==True:
+                pygame.draw.rect(screen,(0,0,255),swrr)
+            screen.blit(xl,xlr)
+            screen.blit(yl,ylr)
+            screen.blit(vx,vxr)
+            screen.blit(vy,vyr)
+            screen.blit(sub,subr)
+            if not xla:
+                screen.blit(fo.render(str(x),True,(255,255,255)),xlrr)
+            if not yla:
+                screen.blit(fo.render(str(y),True,(255,255,255)),ylrr)
+            if not vxa:
+                screen.blit(fo.render(str(Vx),True,(255,255,255)),vxrr)
+            if not vya:
+                screen.blit(fo.render(str(Vy),True,(255,255,255)),vyrr)
         if sim==True:
+            pygame.draw.circle(screen,(100,100,100),(598,25),17)
             for i in range(len(pl)):
                 for j in range(len(el)):
                     r=((pl[i][0]-el[j][0])**2+(pl[i][1]-el[j][1])**2)**(1/2)
@@ -303,13 +490,22 @@ def orp():
             for i in range(len(pl)):
                 if pl[i][0]+pv[i][0]/fps<1200 and pl[i][0]+pv[i][0]/fps>0:
                     pl[i][0]+=pv[i][0]/fps
+                else:
+                    pv[i][0]=0
                 if pl[i][1]+pv[i][1]/fps<600 and pl[i][1]+pv[i][1]/fps>50:
                     pl[i][1]+=pv[i][1]/fps
+                else:
+                    pv[i][1]=0
             for i in range(len(el)):
                 if el[i][0]+ev[i][0]/fps<1200 and el[i][0]+ev[i][0]/fps>0:
                     el[i][0]+=ev[i][0]/fps
+                else:
+                    ev[i][0]=0
                 if el[i][1]+ev[i][1]/fps<600 and el[i][1]+ev[i][1]/fps>50:
                     el[i][1]+=ev[i][1]/fps
+                else:
+                    ev[i][1]=0
+        pygame.draw.polygon(screen,(0,255,255),[(590,15),(610,25),(590,35)])
         for i in pl:
             pygame.draw.circle(screen,(255,0,0),i,8)
         for i in el:
