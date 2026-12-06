@@ -1,22 +1,15 @@
 # ⚛️ Atom Simulation
 
-A Python-based atomic visualization project built with **Pygame**, designed to visualize simplified atomic structures, electron distribution and orbital motion through an interactive simulation interface.
+A Python-based atomic visualization project built with **Pygame**, designed to visualize and experiment the interaction of simplified atomic structures, electron distribution and orbital motion through an interactive simulation interface.
 
-The project currently provides a 2D representation of an atom with configurable atomic number, charge, simulation speed and visual scale. It is being developed with the long-term goal of evolving into a more advanced scientific visualization and simulation tool.
+The project currently provides a 2D representation of an atom with configurable atomic number, charge, simulation speed ,visual scale and a subatomic sandbox. It is being developed with the long-term goal of evolving into a more advanced scientific visualization and simulation tool.
 
 ## ✨ Features
 
 ### Currently Implemented
 
-- **Atomic Number Configuration** — Change the atomic number to visualize different atomic structures.
-- **Electron Distribution** — Electrons are distributed across shells using a simplified shell-capacity model.
-- **Electron Motion Animation** — Visualizes electron movement along circular shell paths.
-- **Charge Configuration** — Modify the charge of the simulated atom to represent simplified ion configurations.
-- **Simulation Speed Control** — Adjust the simulation tick/FPS parameter to control the apparent electron movement speed.
-- **Visual Scale Control** — Change the simulation's scale exponent to adjust the displayed size of the atomic structure.
-- **Interactive Interface** — Modify simulation parameters through the graphical interface.
-- **Dynamic Rendering** — The atomic visualization updates based on the selected parameters.
-- **Sub-Atomic SandBox** - A sandbox to experiment with subatomic particles.
+- **Atom Model** — A atomic model to study and experiment.
+- **Sub-Atomic SandBox** — A sandbox to experiment with subatomic particles.
 
 ## 🛠️ Tech Stack
 
@@ -71,7 +64,7 @@ The project structure may evolve as additional modules, visualization components
 
 ## 🎯 Project Objective
 
-The objective of this project is to develop an interactive atomic visualization tool that combines programming, mathematical modeling, graphics and scientific exploration.
+The objective of this project is to develop an interactive atomic visualization tool that combines programming, mathematical modeling, graphics ,scientific exploration and to experiment and study the interaction of different subatomic particle
 
 Beyond its current implementation, the project aims to explore more advanced visualization techniques, improved representations of atomic structures and interactive educational features.
 
